@@ -215,9 +215,96 @@
   /* ---------- Frase de libertad: palabra por palabra ---------- */
   if (hayGSAP && !reducido) {
     const t = $('[data-revelar-palabras]');
-    const sp = SplitText.create(t, { type: 'words', wordsClass: 'palabra' });
+    const sp = SplitText.create(t, { type: 'words', wordsClass: 'lib-palabra' });
     gsap.fromTo(sp.words, { opacity: 0.15 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: t, start: 'top 80%', end: 'bottom 45%', scrub: true } });
     gsap.from('.libertad-lista li', { x: 40, opacity: 0, stagger: 0.1, scrollTrigger: { trigger: '.libertad-lista', start: 'top 80%' } });
+  }
+  iniciarVisor();
+
+
+  /* ---------- Visor interactivo: "tu página, tus reglas" ---------- */
+  function iniciarVisor() {
+    const visor = $('#visor'), botones = $$('.lib-item'), escenas = $$('.visor-escena', visor);
+    if (!visor) return;
+    const anim = hayGSAP && !reducido;
+    let actual = 0, auto = null, parar = [];
+    const PALETAS = [
+      ['#D9B45A', '#0A0A0B', '#F3F1EC'], ['#5B7BFF', '#0E1530', '#EAF0FF'], ['#FF7A5C', '#2A1410', '#FFF1EC'],
+      ['#3DD6A3', '#0B2A22', '#E9FFF7'], ['#A98BFF', '#1B1433', '#F4EFFF'], ['#111111', '#F3F1EC', '#111111'],
+    ];
+    const ponerPaleta = (i) => {
+      const [a, b, c] = PALETAS[i % PALETAS.length];
+      const e = $('#esc-colores');
+      e.style.setProperty('--p1', a); e.style.setProperty('--p2', b); e.style.setProperty('--p3', c);
+    };
+    ponerPaleta(0);
+
+    const ESCENAS = {
+      colores() { let i = 0; const t = setInterval(() => ponerPaleta(++i), 1100); return () => clearInterval(t); },
+      secciones() {
+        const caja = $('#esc-bloques');
+        const t = setInterval(() => {
+          const st = hayGSAP ? Flip.getState(caja.children) : null;
+          const hijos = Array.from(caja.children);
+          const mover = hijos[1 + Math.floor(Math.random() * (hijos.length - 1))];
+          caja.insertBefore(mover, hijos[1 + Math.floor(Math.random() * (hijos.length - 1))]);
+          if (st) Flip.from(st, { duration: 0.6, ease: 'power3.inOut' });
+        }, 1300);
+        return () => clearInterval(t);
+      },
+      textos() {
+        if (!window.Typed) return () => {};
+        const ty = new Typed('#esc-tipeo', { strings: ['Hacemos pan como lo hacía la abuela.', 'Asesoría honesta, sin letras chiquitas.', 'Tu evento, tal como lo soñaste.', 'Cortes clásicos, trato de barrio.'], typeSpeed: 38, backSpeed: 18, backDelay: 1400, loop: true });
+        return () => ty.destroy();
+      },
+      funciones() {
+        if (!hayGSAP) return () => {};
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4 })
+          .fromTo('#esc-funciones span', { scale: 0.4, opacity: 0, y: 14 }, { scale: 1, opacity: 1, y: 0, stagger: 0.12, duration: 0.45, ease: 'back.out(2)' })
+          .to('#esc-funciones span', { opacity: 0.25, stagger: { each: 0.08, from: 'random' }, duration: 0.3 }, '+=1.4')
+          .to('#esc-funciones span', { opacity: 1, duration: 0.3 });
+        return () => { tl.kill(); gsap.set('#esc-funciones span', { clearProps: 'all' }); };
+      },
+      aprueba() {
+        if (!hayGSAP) return () => {};
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+          .fromTo('#esc-aprueba b', { scale: 0 }, { scale: 1, stagger: 0.45, duration: 0.4, ease: 'back.out(3)' })
+          .fromTo('.esc-sello', { scale: 2.2, opacity: 0, rotate: -25 }, { scale: 1, opacity: 1, rotate: -10, duration: 0.35, ease: 'power4.in' }, '+=0.2');
+        return () => { tl.kill(); gsap.set(['#esc-aprueba b', '.esc-sello'], { clearProps: 'all' }); };
+      },
+    };
+
+    function mostrar(i, manual) {
+      actual = i;
+      const b = botones[i];
+      parar.forEach((f) => f()); parar = [];
+      botones.forEach((x, j) => { x.setAttribute('aria-pressed', j === i); $('.lib-tiempo', x).classList.remove('corre'); });
+      escenas.forEach((e) => e.classList.toggle('activa', e.dataset.escena === b.dataset.escena));
+      visor.style.setProperty('--c', getComputedStyle(b).getPropertyValue('--c'));
+      $('#visor-etiqueta').textContent = b.dataset.etiqueta;
+      if (anim) {
+        parar.push(ESCENAS[b.dataset.escena]());
+        gsap.fromTo($('.visor-escena.activa > *', visor), { y: 24, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' });
+      }
+      if (manual) { clearInterval(auto); auto = null; }
+      else if (auto && anim) { void b.offsetWidth; $('.lib-tiempo', b).classList.add('corre'); }
+    }
+    botones.forEach((b, i) => {
+      b.addEventListener('click', () => mostrar(i, true));
+      if (!tactil) b.addEventListener('mouseenter', () => mostrar(i, true));
+    });
+    let tocado = false;
+    botones.forEach((b) => b.addEventListener('click', () => { tocado = true; }));
+    const obs = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !auto && anim && !tocado) {
+        auto = setInterval(() => mostrar((actual + 1) % botones.length), 5000);
+        mostrar(actual);
+      } else if (!en.isIntersecting && auto) {
+        clearInterval(auto); auto = null; parar.forEach((f) => f()); parar = [];
+      }
+    }, { threshold: 0.35 });
+    obs.observe(visor);
+    if (!anim) mostrar(0, true);
   }
 
   /* =========================================================
@@ -518,8 +605,8 @@
   if (hayGSAP) {
     const frase = SplitText.create('#demo-frase', { type: 'chars,words', charsClass: 'letra' });
     const animarFrase = () => gsap.fromTo(frase.chars,
-      { yPercent: 120, rotate: 12, opacity: 0, color: '#DCC593' },
-      { yPercent: 0, rotate: 0, opacity: 1, color: '#ECE6DA', stagger: { each: 0.035, from: 'start' }, duration: 0.9, ease: 'back.out(1.6)' });
+      { yPercent: 120, rotate: 12, opacity: 0, color: '#D9B45A' },
+      { yPercent: 0, rotate: 0, opacity: 1, color: '#F3F1EC', stagger: { each: 0.035, from: 'start' }, duration: 0.9, ease: 'back.out(1.6)' });
     if (!reducido) ScrollTrigger.create({ trigger: '#demo-texto', start: 'top 75%', once: true, onEnter: animarFrase });
     $('#demo-frase-btn').addEventListener('click', animarFrase);
   }
@@ -547,7 +634,7 @@
       });
     } catch (e) { return null; }
   }
-  alVer($('#demo-particulas'), () => iniciarParticulas('particulas', '#C2A46B'));
+  alVer($('#demo-particulas'), () => iniciarParticulas('particulas', '#4CC3FF'));
 
   // Contadores (CountUp.js)
   alVer($('#demo-contadores'), () => {
@@ -581,10 +668,10 @@
       await cargar('https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js');
       const qr = new QRCodeStyling({
         width: 264, height: 264, type: 'svg', data: $('#qr-texto').value, margin: 10,
-        dotsOptions: { color: '#0F1A1C', type: 'rounded' },
-        cornersSquareOptions: { color: '#9C7F45', type: 'extra-rounded' },
-        cornersDotOptions: { color: '#0F1A1C' },
-        backgroundOptions: { color: '#ECE6DA' },
+        dotsOptions: { color: '#0A0A0B', type: 'rounded' },
+        cornersSquareOptions: { color: '#A8873A', type: 'extra-rounded' },
+        cornersDotOptions: { color: '#5B7BFF' },
+        backgroundOptions: { color: '#F3F1EC' },
       });
       qr.append($('#qr'));
       let t;

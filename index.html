@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ezekiel Castillo · Diseño y desarrollo de páginas web a tu medida</title>
   <meta name="description" content="Páginas web a la medida: landing pages, sitios para empresa, catálogos, tiendas en línea, invitaciones digitales y más. Arma tu página y mírala al instante. Contrato por escrito y soporte después de la entrega.">
-  <meta name="theme-color" content="#0F1A1C">
+  <meta name="theme-color" content="#0A0A0B">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ezekiel Castillo · Lo sueñas. Lo diseño. Lo cumplo.">
   <meta property="og:description" content="Diseño y desarrollo de páginas web a la medida de tu negocio. Arma tu página y mírala al instante.">
@@ -42,6 +42,10 @@
       <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10-6.5z"/></symbol>
       <symbol id="i-pausa" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
       <symbol id="i-dado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></g><g fill="currentColor"><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></g></symbol>
+      <symbol id="i-precio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="8" cy="8.5" r="1.6"/></g></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+      <symbol id="i-llave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></g></symbol>
+      <symbol id="i-trato" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v10H10l-5 4v-4H4z"/><path d="M8.5 10h7"/></g></symbol>
       <!-- Productos -->
       <symbol id="p-landing" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="5" width="24" height="22" rx="1.5"/><path d="M4 10h24M9 15h14M11 19h10"/><rect x="12" y="22" width="8" height="2.5" rx="1"/></g></symbol>
       <symbol id="p-empresa" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="17" height="21" rx="1.5"/><rect x="12" y="3" width="17" height="21" rx="1.5" fill="var(--superficie)"/><path d="M12 8h17M16 13h9M16 17h6"/></g></symbol>
@@ -124,12 +128,16 @@
             <a class="boton boton-latón" href="#arma">Arma tu página</a>
             <a class="boton boton-linea" data-wa href="#"><svg class="ico"><use href="#i-wa"/></svg>Escríbeme por WhatsApp</a>
           </div>
-          <ul class="portada-garantias">
-            <li><svg class="ico"><use href="#i-check"/></svg>Contrato y recibo por escrito</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Diseño 100 % a tu medida</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Se ve perfecta en celular</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Soporte después de entregar</li>
-          </ul>
+          <div class="palabra">
+            <p class="palabra-titulo">Mi palabra, por escrito</p>
+            <ul>
+              <li style="--c: var(--laton)"><span class="palabra-ico"><svg><use href="#i-precio"/></svg></span><span><b>Precio cerrado</b>Lo que firmamos es lo que pagas. Sin cargos sorpresa.</span></li>
+              <li style="--c: var(--cobalto)"><span class="palabra-ico"><svg><use href="#i-reloj"/></svg></span><span><b>Fecha de entrega en contrato</b>Si me atraso por mi culpa, te devuelvo tu anticipo.</span></li>
+              <li style="--c: var(--menta)"><span class="palabra-ico"><svg><use href="#i-llave"/></svg></span><span><b>Todo a tu nombre</b>Tu página, tu dominio y tus accesos son tuyos.</span></li>
+              <li style="--c: var(--coral)"><span class="palabra-ico"><svg><use href="#i-trato"/></svg></span><span><b>Trato directo conmigo</b>Me escribes a mí y te respondo yo, sin intermediarios.</span></li>
+            </ul>
+            <span class="palabra-firma" aria-hidden="true">Ezekiel Castillo</span>
+          </div>
         </div>
         <div class="portada-visual" id="portada-visual" aria-hidden="true">
           <div class="flotantes">
@@ -172,15 +180,38 @@
 
     <!-- LIBERTAD -->
     <section class="libertad" aria-labelledby="libertad-t">
-      <div class="contenedor libertad-grid">
+      <div class="contenedor">
         <h2 id="libertad-t" class="libertad-titulo" data-revelar-palabras>Tu página no se elige de un catálogo. Se construye alrededor de tu negocio.</h2>
-        <ul class="libertad-lista">
-          <li><strong>Tus colores y tu imagen.</strong> Uso tu logo y tu paleta, o te ayudo a definirla.</li>
-          <li><strong>Las secciones que tú necesitas.</strong> Ni una de más, ni una de menos.</li>
-          <li><strong>Tus textos, tus fotos, tu forma de hablar.</strong> Tu página suena a ti.</li>
-          <li><strong>Las funciones que te sirven.</strong> Catálogo, citas, cotizador, pagos o WhatsApp.</li>
-          <li><strong>Tú apruebas cada paso.</strong> Nada se publica sin tu visto bueno.</li>
-        </ul>
+        <div class="libertad-grid">
+          <div class="visor" id="visor" aria-hidden="true">
+            <span class="visor-etiqueta" id="visor-etiqueta">Tus colores</span>
+            <div class="visor-escena activa" data-escena="colores">
+              <div class="esc-colores" id="esc-colores">
+                <div class="esc-paleta"><i></i><i></i><i></i></div>
+                <div class="esc-tarjeta"><span class="esc-logo"><i></i>Tu marca</span><span class="esc-l"></span><span class="esc-l corta"></span><span class="esc-btn">Contáctanos</span></div>
+              </div>
+            </div>
+            <div class="visor-escena" data-escena="secciones">
+              <div class="esc-bloques" id="esc-bloques"><i>Portada</i><i>Servicios</i><i>Galería</i><i>Opiniones</i><i>Contacto</i></div>
+            </div>
+            <div class="visor-escena" data-escena="textos">
+              <blockquote class="esc-texto"><span id="esc-tipeo">Hacemos pan como lo hacía la abuela.</span><small>Tu forma de hablar, en tu página</small></blockquote>
+            </div>
+            <div class="visor-escena" data-escena="funciones">
+              <div class="esc-funciones" id="esc-funciones"><span>WhatsApp</span><span>Agenda de citas</span><span>Carrito</span><span>Mapa</span><span>Cotizador</span><span>Pagos en línea</span><span>Galería</span><span>Catálogo</span></div>
+            </div>
+            <div class="visor-escena" data-escena="aprueba">
+              <div class="esc-aprueba" id="esc-aprueba"><div>Diseño <b>✓</b></div><div>Textos y fotos <b>✓</b></div><div>Publicación <b>✓</b></div><span class="esc-sello">Aprobado</span></div>
+            </div>
+          </div>
+          <ul class="libertad-lista" id="libertad-lista">
+            <li><button class="lib-item" data-escena="colores" data-etiqueta="Tus colores" style="--c: var(--laton)" aria-pressed="true"><span class="lib-punto"></span><span><strong>Tus colores y tu imagen</strong>Uso tu logo y tu paleta, o te ayudo a definirla desde cero.</span><span class="lib-tiempo"></span></button></li>
+            <li><button class="lib-item" data-escena="secciones" data-etiqueta="Tus secciones" style="--c: var(--cobalto)" aria-pressed="false"><span class="lib-punto"></span><span><strong>Las secciones que necesitas</strong>Ni una de más, ni una de menos, en el orden que tú decidas.</span><span class="lib-tiempo"></span></button></li>
+            <li><button class="lib-item" data-escena="textos" data-etiqueta="Tu voz" style="--c: var(--coral)" aria-pressed="false"><span class="lib-punto"></span><span><strong>Tus textos y tu forma de hablar</strong>Tu página suena a ti, no a una plantilla.</span><span class="lib-tiempo"></span></button></li>
+            <li><button class="lib-item" data-escena="funciones" data-etiqueta="Tus funciones" style="--c: var(--menta)" aria-pressed="false"><span class="lib-punto"></span><span><strong>Las funciones que te sirven</strong>Catálogo, citas, cotizador, pagos o WhatsApp: solo lo que vas a usar.</span><span class="lib-tiempo"></span></button></li>
+            <li><button class="lib-item" data-escena="aprueba" data-etiqueta="Tu aprobación" style="--c: var(--lila)" aria-pressed="false"><span class="lib-punto"></span><span><strong>Tú apruebas cada paso</strong>Nada se publica sin tu visto bueno.</span><span class="lib-tiempo"></span></button></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -289,7 +320,7 @@
         </div>
 
         <div class="lab-grid">
-          <article class="demo demo-ancha" id="demo-texto">
+          <article class="demo demo-ancha" id="demo-texto" style="--c: var(--laton)">
             <div class="demo-escena demo-escena-texto">
               <p class="demo-frase" id="demo-frase">Tu marca, en movimiento</p>
               <button class="chip" id="demo-frase-btn"><svg class="ico"><use href="#i-play"/></svg>Repetir</button>
@@ -302,7 +333,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-tilt">
+          <article class="demo" id="demo-tilt" style="--c: var(--lila)">
             <div class="demo-escena">
               <div class="tarjeta-3d" id="tarjeta-3d">
                 <span class="tarjeta-3d-chip"></span>
@@ -318,7 +349,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-particulas">
+          <article class="demo" id="demo-particulas" style="--c: var(--cielo)">
             <div class="demo-escena demo-escena-lienzo"><div id="particulas" class="lienzo"></div><span class="demo-pista">Pasa el mouse o toca</span></div>
             <div class="demo-info">
               <h3>Fondo interactivo</h3>
@@ -328,7 +359,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-contadores">
+          <article class="demo" id="demo-contadores" style="--c: var(--menta)">
             <div class="demo-escena demo-contadores">
               <div><b data-cuenta="1250">0</b><span>clientes</span></div>
               <div><b data-cuenta="98" data-sufijo="%">0</b><span>satisfacción</span></div>
@@ -342,7 +373,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-carrusel">
+          <article class="demo" id="demo-carrusel" style="--c: var(--coral)">
             <div class="demo-escena">
               <div class="swiper mini-carrusel" id="mini-carrusel">
                 <div class="swiper-wrapper">
@@ -362,7 +393,7 @@
             </div>
           </article>
 
-          <article class="demo demo-ancha" id="demo-mapa">
+          <article class="demo demo-ancha" id="demo-mapa" style="--c: var(--cobalto)">
             <div class="demo-escena demo-escena-lienzo"><div id="mapa" class="lienzo" role="region" aria-label="Mapa interactivo de ejemplo"></div></div>
             <div class="demo-info">
               <h3>Mapa interactivo</h3>
@@ -372,7 +403,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-qr">
+          <article class="demo" id="demo-qr" style="--c: var(--laton)">
             <div class="demo-escena demo-escena-qr">
               <div id="qr" class="qr"></div>
               <label class="campo campo-oscuro"><span>Texto o enlace</span><input id="qr-texto" type="text" value="https://tunegocio.com.mx" maxlength="120"></label>
@@ -386,7 +417,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-wa">
+          <article class="demo" id="demo-wa" style="--c: var(--menta)">
             <div class="demo-escena demo-escena-form">
               <label class="campo campo-oscuro"><span>Producto que le interesa</span>
                 <select id="wa-producto"><option>Información general</option><option>Una cotización</option><option>Agendar una cita</option><option>Hacer un pedido</option></select>
@@ -402,7 +433,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-cuenta">
+          <article class="demo" id="demo-cuenta" style="--c: var(--coral)">
             <div class="demo-escena demo-escena-cuenta">
               <div class="cuenta" id="cuenta"><div><b>00</b><span>días</span></div><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
               <label class="campo campo-oscuro"><span>Fecha del evento o promoción</span><input id="cuenta-fecha" type="date"></label>
@@ -415,7 +446,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-cotizador">
+          <article class="demo" id="demo-cotizador" style="--c: var(--cobalto)">
             <div class="demo-escena demo-escena-form">
               <div class="cotizador">
                 <label class="campo campo-oscuro"><span>Servicio</span>
@@ -434,7 +465,7 @@
             </div>
           </article>
 
-          <article class="demo" id="demo-tema">
+          <article class="demo" id="demo-tema" style="--c: var(--lila)">
             <div class="demo-escena">
               <div class="tema-tarjeta" id="tema-tarjeta" data-tema="claro">
                 <span class="tema-titulo">Tu negocio</span>
@@ -450,7 +481,7 @@
             </div>
           </article>
 
-          <article class="demo demo-ancha" id="demo-scroll">
+          <article class="demo demo-ancha" id="demo-scroll" style="--c: var(--cielo)">
             <div class="demo-escena demo-escena-scroll">
               <div class="barras-scroll" id="barras-scroll"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <label class="interruptor"><input type="checkbox" id="lenis-toggle" checked> Desplazamiento suave en esta página</label>
@@ -525,10 +556,10 @@
           <p>La confianza se construye con acuerdos que se cumplen. Por eso cada proyecto lleva documentos firmados por ambas partes.</p>
         </div>
         <dl class="compromisos-lista">
-          <div><dt>Contrato de servicio</dt><dd>Qué se va a hacer, el precio total, el anticipo, el plazo y las rondas de cambios.</dd></div>
-          <div><dt>Recibo de anticipo</dt><dd>Comprobante firmado de cada pago que haces.</dd></div>
-          <div><dt>Acta de entrega</dt><dd>Constancia de que recibiste tu página funcionando y a tu entera satisfacción.</dd></div>
-          <div><dt>Tu página es tuya</dt><dd>Al liquidar, el diseño, el contenido y el dominio quedan a tu nombre.</dd></div>
+          <div style="--c: var(--laton)"><dt>Contrato de servicio</dt><dd>Qué se va a hacer, el precio total, el anticipo, el plazo y las rondas de cambios.</dd></div>
+          <div style="--c: var(--cobalto)"><dt>Recibo de anticipo</dt><dd>Comprobante firmado de cada pago que haces.</dd></div>
+          <div style="--c: var(--menta)"><dt>Acta de entrega</dt><dd>Constancia de que recibiste tu página funcionando y a tu entera satisfacción.</dd></div>
+          <div style="--c: var(--coral)"><dt>Tu página es tuya</dt><dd>Al liquidar, el diseño, el contenido y el dominio quedan a tu nombre.</dd></div>
         </dl>
       </div>
     </section>
