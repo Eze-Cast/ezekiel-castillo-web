@@ -151,16 +151,6 @@ body::before {
 .typed-cursor { color: var(--laton); font-weight: 300; }
 .portada-desc { margin: 0 0 34px; max-width: 52ch; color: var(--niebla); }
 .portada-botones { display: flex; flex-wrap: wrap; gap: 12px; }
-.palabra { container: palabra / inline-size; position: relative; margin-top: 40px; padding: 22px 24px 20px; border: 1px solid var(--linea); border-radius: 12px; background: linear-gradient(135deg, color-mix(in oklab, var(--laton) 7%, transparent), transparent 55%), color-mix(in oklab, var(--superficie) 70%, transparent); max-width: 620px; }
-.palabra::before { content: ""; position: absolute; left: 24px; top: -1px; width: 64px; height: 2px; background: linear-gradient(90deg, var(--laton), var(--cobalto)); }
-.palabra-titulo { margin: 0 0 14px; font-family: var(--serif); font-style: italic; color: var(--laton-claro); font-size: 16px; }
-.palabra ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
-@container palabra (max-width: 520px) { .palabra ul { grid-template-columns: 1fr; gap: 12px; } }
-.palabra li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.45; color: var(--niebla); }
-.palabra li b { display: block; color: var(--papel); font-weight: 600; font-size: 15px; }
-.palabra-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--c); background: color-mix(in oklab, var(--c) 14%, transparent); }
-.palabra-ico svg { width: 16px; height: 16px; }
-.palabra-firma { position: absolute; right: 22px; bottom: -14px; padding: 0 10px; background: var(--tinta); font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--laton); line-height: 1; transform: rotate(-4deg); }
 
 .portada-visual { position: relative; aspect-ratio: 1 / 1.02; }
 .portada-sello { position: absolute; inset: 6%; fill: none; }
@@ -574,7 +564,6 @@ body::before {
   .seccion-cabeza { grid-template-columns: 1fr; }
   .libertad-grid, .anatomia, .compromisos-grid, .preguntas-grid, .contacto-grid { grid-template-columns: 1fr; }
   .visor { min-height: 320px; }
-  .palabra ul { grid-template-columns: 1fr; }
   .preguntas-grid .titulo-seccion { position: static; }
   .lab-grid { grid-template-columns: 1fr; }
   .demo-ancha { grid-column: auto; }

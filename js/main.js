@@ -146,7 +146,7 @@
       .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'power4.inOut' }, '+=0.15')
       .set(intro, { display: 'none' })
       .from(split.words, { yPercent: 110, stagger: 0.05, duration: 1, ease: 'power4.out' }, '-=0.35')
-      .from(['.portada-firma', '.portada-sub', '.portada-desc', '.portada-botones', '.portada-garantias li'], { y: 24, opacity: 0, stagger: 0.07, duration: 0.8 }, '-=0.7')
+      .from(['.portada-firma', '.portada-sub', '.portada-desc', '.portada-botones'], { y: 24, opacity: 0, stagger: 0.07, duration: 0.8 }, '-=0.7')
       .from('.flot', { y: 80, opacity: 0, rotate: (i) => [-6, 5, -3][i], stagger: 0.12, duration: 1.1, ease: 'expo.out' }, '-=1')
       .from('.portada-sello', { scale: 0.7, opacity: 0, rotate: -40, duration: 1.4, ease: 'expo.out' }, '<')
       .add(iniciarEscritura, '-=0.6');
